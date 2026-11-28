@@ -1,26 +1,61 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import React from "react";
+import {
+  IonPage,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonButton,
+  IonIcon,
+} from "@ionic/react";
+import {
+  locationOutline,
+  cameraOutline,
+  speedometerOutline,
+  phonePortraitOutline,
+  pulseOutline,
+  folderOutline,
+  notificationsOutline,
+  cloudUploadOutline,
+  wifiOutline,
+} from "ionicons/icons";
+import { useNavigate } from "react-router-dom";
 
-import ExploreContainer from '../components/ExploreContainer';
-import './Home.css';
+export const Home: React.FC = () => {
+  const history = useNavigate();
 
-const Home: React.FC = () => {
+  const sensors = [
+    { name: "Geolocation (GPS)", path: "/geolocation", icon: locationOutline },
+    { name: "Camera", path: "/camera", icon: cameraOutline },
+    { name: "Motion / Accelerometer", path: "/accelerometer", icon: speedometerOutline },
+    { name: "Device Info", path: "/device", icon: phonePortraitOutline },
+    { name: "Haptics / Vibration", path: "/haptics", icon: pulseOutline },
+    { name: "Filesystem", path: "/filesystem", icon: folderOutline },
+    { name: "Local Notifications", path: "/local-notifications", icon: notificationsOutline },
+    { name: "Push Notifications", path: "/push-notifications", icon: cloudUploadOutline },
+    { name: "Network Status", path: "/network", icon: wifiOutline },
+  ];
+
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar>
-          <IonTitle>Blank</IonTitle>
+        <IonToolbar color="primary">
+          <IonTitle>Challenge 07 - Sensors</IonTitle>
         </IonToolbar>
       </IonHeader>
-      <IonContent fullscreen>
-        <IonHeader collapse="condense">
-          <IonToolbar>
-            <IonTitle size="large">Blank</IonTitle>
-          </IonToolbar>
-        </IonHeader>
-        <ExploreContainer />
+      <IonContent className="ion-padding">
+        {sensors.map((sensor) => (
+          <IonButton
+            key={sensor.path}
+            expand="block"
+            className="ion-margin-bottom"
+            onClick={() => history(sensor.path)}
+          >
+            <IonIcon slot="start" icon={sensor.icon} />
+            {sensor.name}
+          </IonButton>
+        ))}
       </IonContent>
     </IonPage>
   );
 };
-
-export default Home;
