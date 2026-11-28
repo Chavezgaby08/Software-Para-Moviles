@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
+  appId: 'com.gabriela.challenge09',
   appName: 'Challenge09',
   webDir: 'dist'
 };

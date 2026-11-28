@@ -1,0 +1,8 @@
+@import "leaflet/dist/leaflet.css";
+
+.map-container {
+  height: 52vh;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}

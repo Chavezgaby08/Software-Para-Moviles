@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<gpx version="1.1" creator="Xcode">
+  <wpt lat="3.36316" lon="-76.51215"><name>Inicio</name></wpt>
+  <wpt lat="3.36380" lon="-76.51280"><name>Punto 2</name></wpt>
+  <wpt lat="3.36450" lon="-76.51350"><name>Punto 3</name></wpt>
+  <wpt lat="3.36520" lon="-76.51420"><name>Punto 4</name></wpt>
+  <wpt lat="3.36600" lon="-76.51500"><name>Fin</name></wpt>
+</gpx>
